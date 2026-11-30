@@ -1,0 +1,184 @@
+/* THE PAVINGWAY — premium motion layer
+   Additive styles only; original Mobirise layout and content remain unchanged. */
+:root {
+  --pw-plum: #3d0b59;
+  --pw-purple: #7027a0;
+  --pw-lilac: #ead8f3;
+  --pw-gold: #e9b84d;
+  --pw-motion-ease: cubic-bezier(.2,.72,.24,1);
+}
+
+/* Smooth, polished page entrance */
+html { scroll-behavior: smooth; }
+#menu2-0 {
+  animation: pw-nav-drop .85s var(--pw-motion-ease) both;
+  transform-origin: top center;
+}
+#menu2-0 .navbar-brand img,
+#menu2-0 .navbar-brand .navbar-caption {
+  animation: pw-logo-arrive .9s .12s var(--pw-motion-ease) both;
+}
+#menu2-0 .navbar-nav .nav-item {
+  animation: pw-nav-item .65s var(--pw-motion-ease) both;
+}
+#menu2-0 .navbar-nav .nav-item:nth-child(1) { animation-delay: .16s; }
+#menu2-0 .navbar-nav .nav-item:nth-child(2) { animation-delay: .22s; }
+#menu2-0 .navbar-nav .nav-item:nth-child(3) { animation-delay: .28s; }
+#menu2-0 .navbar-nav .nav-item:nth-child(4) { animation-delay: .34s; }
+#menu2-0 .navbar-nav .nav-item:nth-child(5) { animation-delay: .40s; }
+#menu2-0 .navbar-nav .nav-item:nth-child(6) { animation-delay: .46s; }
+#menu2-0 .navbar-nav .nav-item:nth-child(7) { animation-delay: .52s; }
+#menu2-0 .navbar-buttons .btn,
+#menu2-0 .navbar-buttons .mbr-section-btn {
+  animation: pw-button-pop .8s .52s var(--pw-motion-ease) both;
+}
+
+/* Hero: editorial reveal with a soft ambient glow */
+#article04-3 { isolation: isolate; overflow: hidden; }
+#article04-3::before {
+  content: "";
+  position: absolute;
+  z-index: 0;
+  pointer-events: none;
+  inset: 0;
+  opacity: .45;
+  background:
+    radial-gradient(circle at 78% 24%, rgba(232,207,247,.62) 0, rgba(232,207,247,0) 25%),
+    radial-gradient(circle at 92% 75%, rgba(247,224,238,.5) 0, rgba(247,224,238,0) 22%);
+  animation: pw-glow-breathe 9s ease-in-out infinite alternate;
+}
+#article04-3 .container, #article04-3 .container-fluid { position: relative; z-index: 1; }
+#article04-3 h1, #article04-3 h2 {
+  animation: pw-hero-heading .95s .12s var(--pw-motion-ease) both;
+}
+#article04-3 p {
+  animation: pw-hero-copy .9s .34s var(--pw-motion-ease) both;
+}
+#article04-3 .mbr-section-btn,
+#article04-3 .btn {
+  animation: pw-button-pop .8s .55s var(--pw-motion-ease) both;
+}
+#article04-3 .image-wrapper img,
+#article04-3 .item-img img {
+  animation: pw-hero-portrait 1.25s .18s var(--pw-motion-ease) both, pw-portrait-float 7s 1.65s ease-in-out infinite;
+  transform-origin: 50% 60%;
+  will-change: transform;
+}
+
+/* Scroll reveals: JS adds .pw-reveal and .pw-visible */
+html.pw-motion-enabled .pw-reveal {
+  opacity: 0;
+  transform: translate3d(0, 28px, 0);
+  transition: opacity .85s var(--pw-motion-ease), transform .85s var(--pw-motion-ease);
+  transition-delay: var(--pw-delay, 0ms);
+}
+html.pw-motion-enabled .pw-reveal.pw-visible {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+}
+html.pw-motion-enabled .pw-reveal.pw-from-left {
+  transform: translate3d(-34px, 12px, 0);
+}
+html.pw-motion-enabled .pw-reveal.pw-from-right {
+  transform: translate3d(34px, 12px, 0);
+}
+html.pw-motion-enabled .pw-reveal.pw-from-left.pw-visible,
+html.pw-motion-enabled .pw-reveal.pw-from-right.pw-visible {
+  transform: translate3d(0, 0, 0);
+}
+
+/* Cards and images feel tactile, never overly animated */
+#features020-7 .item, #features020-7 .card-wrapper,
+#features24-8 .item, #features24-8 .card-wrapper,
+#features020-9 .item, #features020-9 .card-wrapper,
+#gallery04-c .item, #people5-d .embla__slide,
+#article02-f .item, #article11-g .item {
+  transition: transform .35s var(--pw-motion-ease), box-shadow .35s ease;
+}
+#features020-7 .item:hover, #features020-7 .card-wrapper:hover,
+#features24-8 .item:hover, #features24-8 .card-wrapper:hover,
+#features020-9 .item:hover, #features020-9 .card-wrapper:hover,
+#gallery04-c .item:hover, #people5-d .embla__slide:hover {
+  transform: translateY(-6px);
+}
+#features020-7 img, #features24-8 img, #features020-9 img,
+#gallery04-c img, #people5-d img {
+  transition: transform .55s var(--pw-motion-ease), filter .4s ease;
+}
+#features020-7 .item:hover img, #features24-8 .item:hover img,
+#features020-9 .item:hover img, #gallery04-c .item:hover img,
+#people5-d .embla__slide:hover img {
+  transform: scale(1.035);
+}
+a.btn, .btn, button, .navbar-buttons a {
+  transition: transform .25s ease, box-shadow .3s ease, background-color .3s ease, color .3s ease;
+}
+a.btn:hover, .btn:hover, button:hover, .navbar-buttons a:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 10px 24px rgba(61,11,89,.17);
+}
+a:focus-visible, button:focus-visible {
+  outline: 3px solid rgba(233,184,77,.85);
+  outline-offset: 4px;
+}
+
+/* Gentle emphasis for the final call-to-action and footer */
+#article11-g { position: relative; isolation: isolate; }
+#article11-g .mbr-section-btn .btn {
+  box-shadow: 0 8px 22px rgba(61,11,89,.12);
+}
+#footer4-j { position: relative; }
+
+/* Keyframes */
+@keyframes pw-nav-drop {
+  from { opacity: 0; transform: translateY(-18px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes pw-logo-arrive {
+  from { opacity: 0; transform: translateX(-14px) scale(.96); }
+  to { opacity: 1; transform: translateX(0) scale(1); }
+}
+@keyframes pw-nav-item {
+  from { opacity: 0; transform: translateY(-8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes pw-button-pop {
+  0% { opacity: 0; transform: translateY(12px) scale(.97); }
+  70% { opacity: 1; transform: translateY(-2px) scale(1.01); }
+  100% { opacity: 1; transform: translateY(0) scale(1); }
+}
+@keyframes pw-hero-heading {
+  from { opacity: 0; transform: translateY(26px); filter: blur(5px); }
+  to { opacity: 1; transform: translateY(0); filter: blur(0); }
+}
+@keyframes pw-hero-copy {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes pw-hero-portrait {
+  from { opacity: 0; transform: translate3d(38px, 10px, 0) scale(.965); }
+  to { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
+}
+@keyframes pw-portrait-float {
+  0%, 100% { translate: 0 0; }
+  50% { translate: 0 -7px; }
+}
+@keyframes pw-glow-breathe {
+  from { opacity: .25; transform: scale(1); }
+  to { opacity: .55; transform: scale(1.035); }
+}
+
+/* Accessibility: fully disable motion when the visitor requests it */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important;
+    scroll-behavior: auto !important;
+  }
+  html.pw-motion-enabled .pw-reveal {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}
