@@ -20,12 +20,138 @@
   <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Noto+Serif+Georgian:100,200,300,400,500,600,700,800,900&display=swap"></noscript>
   <link rel="preload" href="https://fonts.googleapis.com/css?family=Jost:100,200,300,400,500,600,700,800,900,100i,200i,300i,400i,500i,600i,700i,800i,900i&display=swap" as="style" onload="this.onload=null;this.rel='stylesheet'">
   <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Jost:100,200,300,400,500,600,700,800,900,100i,200i,300i,400i,500i,600i,700i,800i,900i&display=swap"></noscript>
-  <link rel="preload" as="style" href="assets/mobirise/css/mbr-additional.css?v=kmvAZ3"><link rel="stylesheet" href="assets/mobirise/css/mbr-additional.css?v=kmvAZ3" type="text/css">
+  <link rel="preload" as="style" href="assets/mobirise/css/mbr-additional.css?v=JxD5Jj"><link rel="stylesheet" href="assets/mobirise/css/mbr-additional.css?v=JxD5Jj" type="text/css">
 
   
   
   
-  <link rel="stylesheet" href="assets/theme/css/pavingway-wow.css">
+
+<style id="pavingway-home-animations">
+/* The PavingWay — restrained, element-specific animations */
+:root { --pw-ease: cubic-bezier(.22,.68,.2,1); }
+
+/* Text entrance: applied only to headings and copy, never to every nested div */
+.pw-reveal {
+  opacity: 0;
+  transform: translate3d(0, 20px, 0);
+  transition: opacity .8s var(--pw-ease), transform .8s var(--pw-ease);
+  transition-delay: var(--pw-delay, 0ms);
+  will-change: opacity, transform;
+}
+.pw-reveal.pw-in {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+}
+.pw-reveal.pw-from-left { transform: translate3d(-22px, 12px, 0); }
+.pw-reveal.pw-from-left.pw-in { transform: translate3d(0,0,0); }
+
+/* Hero background: quiet, slow-moving points of light */
+#article04-3 { position: relative; isolation: isolate; overflow: hidden; }
+#article04-3::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  opacity: .42;
+  background-image:
+    radial-gradient(circle, rgba(255,255,255,.95) 0 1.4px, transparent 2.3px),
+    radial-gradient(circle, rgba(226,190,255,.9) 0 1.7px, transparent 2.7px),
+    radial-gradient(circle, rgba(255,213,105,.85) 0 1.2px, transparent 2.2px);
+  background-size: 155px 145px, 215px 195px, 265px 230px;
+  background-position: 20px 15px, 95px 80px, 35px 120px;
+  animation: pw-sparkle-drift 24s linear infinite, pw-sparkle-glow 5s ease-in-out infinite alternate;
+}
+#article04-3 > .container-fluid,
+#article04-3 > .container { position: relative; z-index: 1; }
+
+/* Hero copy: play immediately on page load, title first then supporting text */
+#article04-3 .text-wrapper h1 {
+  opacity: 0;
+  animation: pw-hero-title-in 1.05s cubic-bezier(.22,.68,.2,1) .18s both;
+  will-change: opacity, transform;
+}
+#article04-3 .text-wrapper p {
+  opacity: 0;
+  animation: pw-hero-copy-in 1.05s cubic-bezier(.22,.68,.2,1) .48s both;
+  will-change: opacity, transform;
+}
+@keyframes pw-hero-title-in {
+  from { opacity: 0; transform: translate3d(0, 26px, 0); filter: blur(3px); }
+  to   { opacity: 1; transform: translate3d(0, 0, 0); filter: blur(0); }
+}
+@keyframes pw-hero-copy-in {
+  from { opacity: 0; transform: translate3d(0, 18px, 0); }
+  to   { opacity: 1; transform: translate3d(0, 0, 0); }
+}
+
+/* Deepika portraits: independent floating motion, no parent/container hover */
+#article04-3 .image-wrapper > img,
+#article02-f .image-wrapper > img {
+  animation: pw-portrait-float 6.5s ease-in-out infinite;
+  will-change: transform;
+}
+#article04-3 .image-wrapper > img { animation-delay: .15s; }
+#article02-f .image-wrapper > img { animation-delay: .8s; }
+
+/* Buttons share one consistent, restrained interaction */
+.btn {
+  transition: transform .25s ease, box-shadow .25s ease, filter .25s ease;
+}
+.btn:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 9px 20px rgba(61, 11, 89, .16);
+  filter: brightness(1.025);
+}
+.btn:active { transform: translateY(-1px) scale(.99); }
+
+/* Icon-only hover: the icon/image itself is animated, not its surrounding div */
+#features020-7 .img-wrapper img,
+#features020-9 .img-wrapper img,
+#features24-8 .icon-box,
+#footer4-j .soc-item .mbr-iconfont {
+  transition: transform .3s ease, filter .3s ease;
+  transform-origin: center;
+}
+#features020-7 .img-wrapper img:hover,
+#features020-9 .img-wrapper img:hover,
+#features24-8 .icon-box:hover,
+#footer4-j .soc-item .mbr-iconfont:hover {
+  transform: translateY(-4px) scale(1.07);
+  filter: drop-shadow(0 5px 7px rgba(91, 26, 125, .2));
+}
+#features24-8 .icon-box:hover { transform: translateY(-4px) scale(1.06) rotate(-3deg); }
+
+/* The four approach steps reveal in sequence */
+#features24-8 .row > .col-12.col-md-6.col-lg-3 .item {
+  transition: opacity .75s var(--pw-ease), transform .75s var(--pw-ease);
+}
+
+@keyframes pw-portrait-float {
+  0%, 100% { transform: translate3d(0, 0, 0); }
+  50% { transform: translate3d(0, -9px, 0); }
+}
+@keyframes pw-sparkle-drift {
+  from { background-position: 20px 15px, 95px 80px, 35px 120px; }
+  to { background-position: 175px 160px, -120px 275px, 300px -110px; }
+}
+@keyframes pw-sparkle-glow {
+  from { opacity: .22; }
+  to { opacity: .52; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pw-reveal { opacity: 1 !important; transform: none !important; transition: none !important; }
+  #article04-3::after { animation: none !important; }
+  #article04-3 .text-wrapper h1,
+  #article04-3 .text-wrapper p { animation: none !important; opacity: 1 !important; transform: none !important; filter: none !important; }
+  #article04-3 .image-wrapper > img,
+  #article02-f .image-wrapper > img { animation: none !important; }
+  .btn, #features020-7 .img-wrapper img, #features020-9 .img-wrapper img,
+  #features24-8 .icon-box, #footer4-j .soc-item .mbr-iconfont { transition: none !important; }
+}
+</style>
+
 </head>
 <body>
   
@@ -51,11 +177,11 @@
             </button>
             <div class="collapse navbar-collapse" id="navbarSupportedContent">
                 <ul class="navbar-nav nav-dropdown" data-app-modern-menu="true"><li class="nav-item"><a class="nav-link link text-danger text-primary display-4" href="index.html">Home</a></li>
-                    <li class="nav-item"><a class="nav-link link text-danger text-primary display-4" href="index.html">About</a></li>
-                    <li class="nav-item"><a class="nav-link link text-danger text-primary display-4" href="index.html">Coaching</a>
-                    </li><li class="nav-item"><a class="nav-link link text-danger text-primary display-4" href="index.html">Corporate Learning</a></li><li class="nav-item"><a class="nav-link link text-danger text-primary display-4" href="index.html">Educational Programmes</a></li><li class="nav-item"><a class="nav-link link text-danger text-primary display-4" href="index.html">Testimonials</a></li></ul>
+                    <li class="nav-item"><a class="nav-link link text-danger text-primary display-4" href="about-deepika-ns-the-paving-way.html">About</a></li>
+                    <li class="nav-item"><a class="nav-link link text-danger text-primary display-4" href="on-on-one-coaching.html">Coaching</a>
+                    </li><li class="nav-item"><a class="nav-link link text-danger text-primary display-4" href="corporate-learning.html">Corporate Learning</a></li><li class="nav-item"><a class="nav-link link text-danger text-primary display-4" href="educational-programs.html">Educational Programmes</a></li><li class="nav-item"><a class="nav-link link text-danger text-primary display-4" href="index.html#people5-d">Testimonials</a></li></ul>
                 
-                <div class="navbar-buttons mbr-section-btn"><a class="btn btn-primary display-4" href="index.html"><span class="socicon socicon-whatsapp mbr-iconfont mbr-iconfont-btn"></span>Let's Connect</a></div>
+                <div class="navbar-buttons mbr-section-btn"><a class="btn btn-primary display-4" href="https://wa.me/919620731115"><span class="socicon socicon-whatsapp mbr-iconfont mbr-iconfont-btn"></span>Let's Connect</a></div>
             </div>
         </div>
     </nav>
@@ -77,7 +203,7 @@
 					<h1 class="mbr-section-title mbr-fonts-style mb-4 display-2"><strong>Build a Career that Grows with You, Not at the Cost of You.</strong></h1>
 					<p class="mbr-text mbr-fonts-style mb-4 display-7">
 						Your career is more than a job title. It is connected to your confidence, choices, well-being and the life you want to build. Through career transformation coaching, practical tools and reflective learning, The PavingWay helps you gain clarity, grow with confidence and take your next step with purpose</p>
-					<div class="mbr-section-btn mt-3"><a class="btn btn-lg btn-success display-7" href="index.html"><span class="socicon socicon-whatsapp mbr-iconfont mbr-iconfont-btn"></span>Let's Connect</a> <a class="btn btn-lg btn-white display-7" href="index.html"><span class="mobi-mbri mobi-mbri-magic-stick mbr-iconfont mbr-iconfont-btn"></span>Explore Services</a></div>
+					<div class="mbr-section-btn mt-3"><a class="btn btn-lg btn-success display-7" href="https://wa.me/919620731115"><span class="socicon socicon-whatsapp mbr-iconfont mbr-iconfont-btn"></span>Let's Connect</a> <a class="btn btn-lg btn-white display-7" href="index.html#features020-9"><span class="mobi-mbri mobi-mbri-magic-stick mbr-iconfont mbr-iconfont-btn"></span>Explore Services</a></div>
 				</div>
 			</div>
 		</div>
@@ -238,7 +364,7 @@
 							<img src="assets/images/career-transformation-coaching-for-individuals-thumb-160x160.jpg" alt="">
 						</div>
 						<h5 class="card-title mbr-fonts-style display-7"><strong>Career Transformation Coaching</strong><div><strong style="font-size: 1.2rem;">(for Individuals)</strong><br></div></h5>
-						<p class="card-text mbr-fonts-style display-7">Gain clarity, explore opportunities, manage transitions and grow with confidence.<br><br><a href="index.html" class="text-success"><strong>Know More →</strong></a></p>
+						<p class="card-text mbr-fonts-style display-7">Gain clarity, explore opportunities, manage transitions and grow with confidence.<br><br><a href="on-on-one-coaching.html" class="text-success text-primary"><strong>Know More →</strong></a></p>
 					</div>
 				</div>
 			</div>
@@ -249,7 +375,7 @@
 							<img src="assets/images/corporate-learning-for-organizations-thumb-160x160.jpg" alt="">
 						</div>
 						<h5 class="card-title mbr-fonts-style display-7"><strong>Corporate Learning</strong><div><strong style="font-size: 1.2rem;">(for Organisations)</strong><br></div></h5>
-						<p class="card-text mbr-fonts-style display-7">Build future-ready teams through leadership, communication and workplace effectiveness programmes.<br><br><a href="index.html" class="text-success"><strong>Know More →</strong></a></p>
+						<p class="card-text mbr-fonts-style display-7">Build future-ready teams through leadership, communication and workplace effectiveness programmes.<br><br><a href="corporate-learning.html" class="text-success text-primary"><strong>Know More →</strong></a></p>
 					</div>
 				</div>
 			</div>
@@ -260,7 +386,7 @@
 							<img src="assets/images/educational-programmes-for-institutions-thumb-160x160.jpg" alt="">
 						</div>
 						<h5 class="card-title mbr-fonts-style display-7"><strong>Educational Programmes</strong><div><strong style="font-size: 1.2rem;">(for Institutions)</strong><br></div></h5>
-						<p class="card-text mbr-fonts-style display-7">Support students, educators and faculty with career guidance, life skills and teacher wellbeing programmes.<br><br><a href="index.html" class="text-success"><strong>Know More →</strong></a></p>
+						<p class="card-text mbr-fonts-style display-7">Support students, educators and faculty with career guidance, life skills and teacher wellbeing programmes.<br><br><a href="educational-programs.html" class="text-success text-primary"><strong>Know More →</strong></a></p>
 					</div>
 				</div>
 			</div>
@@ -285,7 +411,7 @@
 						<strong>Meet Deepika NS</strong></h1>
 					<p class="mbr-text align-left mbr-fonts-style mb-4 display-7">
 					Your career is more than a job title. It is connected to your confidence, choices, well-being and the life you want to build. Through career transformation coaching, practical tools and reflective learning, The PavingWay helps you gain clarity, grow with confidence and take your next step with purpose.<br><br><strong>Experienced Career Coach &amp; Facilitator&nbsp; |&nbsp; People-Centred &amp; Practical Approach</strong></p>
-					<div class="mbr-section-btn align-left mt-3"><a class="btn btn-success display-7" href="index.html"><span class="mobi-mbri mobi-mbri-right mbr-iconfont mbr-iconfont-btn"></span>Know More About Deepika</a></div>
+					<div class="mbr-section-btn align-left mt-3"><a class="btn btn-success display-7" href="about-deepika-ns-the-paving-way.html"><span class="mobi-mbri mobi-mbri-right mbr-iconfont mbr-iconfont-btn"></span>Know More About Deepika</a></div>
 				</div>
 			</div>
 		</div>
@@ -304,30 +430,30 @@
     <div class="grid-container">
       <div class="grid-container-1" style="transform: translate3d(-200px, 0px, 0px);">
         <div class="grid-item">
-          <img src="assets/images/alpine4-921x519.jpg" alt="">
+          <img src="assets/images/gallery-img1-800x447.jpg" alt="">
         </div>
         <div class="grid-item">
-          <img src="assets/images/circle-921x614.jpg" alt="">
+          <img src="assets/images/gallery-img2-800x447.jpg" alt="">
         </div>
         <div class="grid-item">
-          <img src="assets/images/govtofkarnataka1-921x691.jpg" alt="">
+          <img src="assets/images/gallery-img3-800x447.jpg" alt="">
         </div>
         <div class="grid-item">
-          <img src="assets/images/kbb20pvt20ltd-921x551.jpg" alt="">
+          <img src="assets/images/gallery-img4-800x447.jpg" alt="">
         </div>
       </div>
       <div class="grid-container-2" style="transform: translate3d(-70px, 0px, 0px);">
         <div class="grid-item">
-          <img src="assets/images/mssv-921x691.jpg" alt="">
+          <img src="assets/images/gallery-img5-800x447.jpg" alt="">
         </div>
         <div class="grid-item">
-          <img src="assets/images/vasishta3-921x519.jpg" alt="">
+          <img src="assets/images/gallery-img6-800x447.jpg" alt="">
         </div>
         <div class="grid-item">
-          <img src="assets/images/wellnessprogramalshaya-921x675.jpg" alt="">
+          <img src="assets/images/gallery-img7-800x447.jpg" alt="">
         </div>
         <div class="grid-item">
-          <img src="assets/images/whatsapp20image202026-03-1320at207.45.5520am-921x691.jpg" alt="">
+          <img src="assets/images/gallery-img8-800x447.jpg" alt="">
         </div>
       </div>
     </div>
@@ -352,7 +478,7 @@
                         <div class="user">
                             <div class="user_image">
                                 <div class="item-wrapper position-relative">
-                                    <img src="assets/images/team3.jpg" alt="Mobirise Website Builder">
+                                    <img src="assets/images/testimonial-client1-300x300.jpg" alt="">
                                 </div>
                             </div>
                             <div class="user_text mb-4">
@@ -368,7 +494,7 @@
                         <div class="user">
                             <div class="user_image">
                                 <div class="item-wrapper position-relative">
-                                    <img src="assets/images/team2.jpg" alt="Mobirise Website Builder">
+                                    <img src="assets/images/testimonial-client2-300x300.jpg" alt="">
                                 </div>
                             </div>
                             <div class="user_text mb-4">
@@ -386,7 +512,7 @@
                         <div class="user">
                             <div class="user_image">
                                 <div class="item-wrapper position-relative">
-                                    <img src="assets/images/team1.jpg" alt="">
+                                    <img src="assets/images/testimonial-client7-300x300.jpg" alt="">
                                 </div>
                             </div>
                             <div class="user_text mb-4">
@@ -403,7 +529,7 @@
                         <div class="user">
                             <div class="user_image">
                                 <div class="item-wrapper position-relative">
-                                    <img src="assets/images/background13.jpg" alt="" data-slide-to="3" data-bs-slide-to="4">
+                                    <img src="assets/images/testimonial-client6-300x300.jpg" alt="" data-slide-to="3" data-bs-slide-to="4">
                                 </div>
                             </div>
                             <div class="user_text mb-4">
@@ -420,7 +546,7 @@
                         <div class="user">
                             <div class="user_image">
                                 <div class="item-wrapper position-relative">
-                                    <img src="assets/images/for-individuals-icon-160x160.jpg" alt="" data-slide-to="4" data-bs-slide-to="5">
+                                    <img src="assets/images/testimonial-client3-160x160.jpg" alt="" data-slide-to="4" data-bs-slide-to="5">
                                 </div>
                             </div>
                             <div class="user_text mb-4">
@@ -460,7 +586,7 @@
                 <strong>Ready to take the Next Step?</strong></h3>
                 <h4 class="mbr-section-subtitle align-center mbr-fonts-style mt-4 display-7">
                 Let's explore how the PavingWay can support your career, team or institution.</h4>
-                <div class="mbr-section-btn align-center mt-4"><a class="btn btn-secondary display-4" href="index.html"><span class="socicon socicon-whatsapp mbr-iconfont mbr-iconfont-btn"></span>
+                <div class="mbr-section-btn align-center mt-4"><a class="btn btn-secondary display-4" href="https://wa.me/919620731115"><span class="socicon socicon-whatsapp mbr-iconfont mbr-iconfont-btn"></span>
                         Let's Connect</a></div>
             </div>
         </div>
@@ -664,17 +790,17 @@
                 <div class="social-row display-7">
                     <div class="soc-item">
                         
-                            <span class="mbr-iconfont socicon-facebook socicon"></span>
+                            <a href="https://www.facebook.com/pavingway2abetteryou" target="_blank"><span class="mbr-iconfont socicon-facebook socicon"></span></a>
                         
                     </div>
                     <div class="soc-item">
                         
-                            <span class="mbr-iconfont socicon-instagram socicon"></span>
+                            <a href="https://www.instagram.com/careercoachdeepika/" target="_blank"><span class="mbr-iconfont socicon-instagram socicon"></span></a>
                         
                     </div>
                     <div class="soc-item">
                         
-                            <span class="mbr-iconfont socicon-linkedin socicon"></span>
+                            <a href="https://www.linkedin.com/in/deepika-ns-coach-peopleenablement/" target="_blank"><span class="mbr-iconfont socicon-linkedin socicon"></span></a>
                         
                     </div>
                     
@@ -684,22 +810,91 @@
                 <h5 class="mbr-section-subtitle mbr-fonts-style mb-2 display-7">
                     <strong>Contact Us</strong></h5>
                 <ul class="list mbr-fonts-style display-4">
-                    <li class="mbr-text item-wrap">91 96207 31115</li><li class="mbr-text item-wrap">info@thepavingway.in</li>
+                    <li class="mbr-text item-wrap"><a href="tel:+919620731115" class="text-white">91 96207 31115</a></li><li class="mbr-text item-wrap"><a href="mailto:pavingway2abetteryou@gmail.com" class="text-white text-primary">pavingway2abetteryou@gmail.com</a></li>
                 </ul>
             </div>
             <div class="col-12 col-md-6 col-lg-3">
                 <h5 class="mbr-section-subtitle mbr-fonts-style mb-2 display-7">
                     <strong>Quick Links</strong></h5>
                 <ul class="list mbr-fonts-style display-4">
-                    <li class="mbr-text item-wrap">Home</li><li class="mbr-text item-wrap">About</li><li class="mbr-text item-wrap">One-to-one Coaching</li><li class="mbr-text item-wrap">Corporate Learning</li><li class="mbr-text item-wrap">Educational Programmes</li><li class="mbr-text item-wrap">Testimonials</li><li class="mbr-text item-wrap">FAQs</li><li class="mbr-text item-wrap">Contact Us</li>
+                    <li class="mbr-text item-wrap"><a href="index.html" class="text-white">Home</a></li><li class="mbr-text item-wrap"><a href="about-deepika-ns-the-paving-way.html" class="text-white">About</a></li><li class="mbr-text item-wrap"><a href="on-on-one-coaching.html" class="text-white">One-to-one Coaching</a></li><li class="mbr-text item-wrap"><a href="corporate-learning.html" class="text-white">Corporate Learning</a></li><li class="mbr-text item-wrap"><a href="educational-programs.html" class="text-white">Educational Programmes</a></li><li class="mbr-text item-wrap"><a href="index.html#people5-d" class="text-white">Testimonials</a></li><li class="mbr-text item-wrap"><a href="index.html#list01-h" class="text-white">FAQs</a></li><li class="mbr-text item-wrap"><a href="contact-us.html" class="text-white">Contact Us</a></li>
                 </ul>
             </div>
-            
+            <div class="col-12 mt-4">
+                <p class="mbr-text mb-0 mbr-fonts-style copyright align-center display-4">
+                    © Copyright 2026 The Paving Way - All Rights Reserved. Website designed by <a href="https://wa.me/919833136665" class="text-white">Digital Mavens</a></p>
+            </div>
         </div>
     </div>
-</section><section class="display-7" style="padding: 0;align-items: center;justify-content: center;flex-wrap: wrap;    align-content: center;display: flex;position: relative;height: 4rem;"><a href="https://mobiri.se/107492" style="flex: 1 1;height: 4rem;position: absolute;width: 100%;z-index: 1;"><img alt="" style="height: 4rem;" src="data:image/gif;base64,R0lGODlhAQABAIAAAP///wAAACH5BAEAAAAALAAAAAABAAEAAAICRAEAOw=="></a><p style="margin: 0;text-align: center;" class="display-7">&#8204;</p><a style="z-index:1" href="https://mobirise.com/offline-website-builder.html"></a></section><script src="assets/bootstrap/js/bootstrap.bundle.min.js"></script>  <script src="assets/smoothscroll/smooth-scroll.js"></script>  <script src="assets/ytplayer/index.js"></script>  <script src="assets/dropdown/js/navbar-dropdown.js"></script>  <script src="assets/scrollgallery/scroll-gallery.js"></script>  <script src="assets/embla/embla.min.js"></script>  <script src="assets/embla/script.js"></script>  <script src="assets/mbr-switch-arrow/mbr-switch-arrow.js"></script>  <script src="assets/theme/js/script.js"></script>  
+</section><section class="display-7" style="padding: 0;align-items: center;justify-content: center;flex-wrap: wrap;    align-content: center;display: flex;position: relative;height: 4rem;"><a href="https://mobiri.se/107492" style="flex: 1 1;height: 4rem;position: absolute;width: 100%;z-index: 1;"><img alt="" style="height: 4rem;" src="data:image/gif;base64,R0lGODlhAQABAIAAAP///wAAACH5BAEAAAAALAAAAAABAAEAAAICRAEAOw=="></a><p style="margin: 0;text-align: center;" class="display-7">&#8204;</p><a style="z-index:1" href="https://mobirise.com/html-builder.html"></a></section><script src="assets/bootstrap/js/bootstrap.bundle.min.js"></script>  <script src="assets/smoothscroll/smooth-scroll.js"></script>  <script src="assets/ytplayer/index.js"></script>  <script src="assets/dropdown/js/navbar-dropdown.js"></script>  <script src="assets/scrollgallery/scroll-gallery.js"></script>  <script src="assets/embla/embla.min.js"></script>  <script src="assets/embla/script.js"></script>  <script src="assets/mbr-switch-arrow/mbr-switch-arrow.js"></script>  <script src="assets/theme/js/script.js"></script>  
   
   
-  <script src="assets/theme/js/pavingway-wow.js"></script>
+
+<script id="pavingway-home-animation-script">
+(function () {
+  'use strict';
+  function initPavingWayAnimations() {
+    var reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (reduceMotion) return;
+
+    /* Reveal text blocks only. Avoid nav, footer, buttons, icons and nested wrappers. */
+    var textSelector = [
+      '#article04-3 h1', '#article04-3 p',
+      '#features020-7 h1', '#features020-7 h2', '#features020-7 h3', '#features020-7 h4', '#features020-7 h5', '#features020-7 p',
+      '#features24-8 h1', '#features24-8 h2', '#features24-8 h3', '#features24-8 h4', '#features24-8 h5', '#features24-8 p',
+      '#features020-9 h1', '#features020-9 h2', '#features020-9 h3', '#features020-9 h4', '#features020-9 h5', '#features020-9 p',
+      '#article02-f h1', '#article02-f h2', '#article02-f h3', '#article02-f h4', '#article02-f h5', '#article02-f p',
+      '#people5-d h1', '#people5-d h2', '#people5-d h3', '#people5-d h4', '#people5-d h5', '#people5-d p',
+      '#article11-g h1', '#article11-g h2', '#article11-g h3', '#article11-g h4', '#article11-g h5', '#article11-g p',
+      '#list01-h h1', '#list01-h h2', '#list01-h h3', '#list01-h h4', '#list01-h h5'
+    ].join(',');
+
+    var textNodes = Array.prototype.slice.call(document.querySelectorAll(textSelector));
+    textNodes = textNodes.filter(function (el) {
+      return !el.closest('a, button, .navbar, footer') &&
+        !el.classList.contains('panel-text') &&
+        !el.matches('#article04-3 .text-wrapper h1, #article04-3 .text-wrapper p');
+    });
+    textNodes.forEach(function (el, index) {
+      el.classList.add('pw-reveal');
+      if (el.matches('h1, h2, h3, h4, h5')) el.classList.add('pw-from-left');
+      el.style.setProperty('--pw-delay', (index % 5) * 75 + 'ms');
+    });
+
+    /* Reveal the approach framework heading and each step one after another. */
+    var approach = document.querySelector('#features24-8');
+    if (approach) {
+      var steps = approach.querySelectorAll('.row > .col-12.col-md-6.col-lg-3');
+      steps.forEach(function (step, index) {
+        step.classList.add('pw-reveal');
+        step.style.setProperty('--pw-delay', (index * 220) + 'ms');
+      });
+    }
+
+    /* Intersection observer triggers each entrance once as it enters view. */
+    var revealItems = document.querySelectorAll('.pw-reveal');
+    if ('IntersectionObserver' in window) {
+      var observer = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('pw-in');
+            observer.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.14, rootMargin: '0px 0px -35px 0px' });
+      revealItems.forEach(function (el) { observer.observe(el); });
+    } else {
+      revealItems.forEach(function (el) { el.classList.add('pw-in'); });
+    }
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', initPavingWayAnimations);
+  } else {
+    initPavingWayAnimations();
+  }
+})();
+</script>
+
 </body>
 </html>
